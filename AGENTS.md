@@ -51,7 +51,7 @@ The roles cascade; the code does not. Each profile names the layers it wants:
   profile can list it explicitly instead of inheriting it through `common/`.
   Its `default.nix` is an index of the leaf modules plus one piece of shared
   wiring: the `networking.extraHosts` block giving name resolution to the AI
-  vhosts (`ai.`, `chat.`, `llama.`, `whisper.`, `ai-gateway.`). That block moved
+  vhosts (`ai.`, `chat.`, `llama.`, `whisper.`, `kaggle.`, `ai-gateway.`). That block moved
   here from `profiles/ai-gateway` on 2026-10-05 — those hostnames are the names
   the AI services are *published under*, so they belong to the stack rather than
   to whichever profile is named `ai-gateway`. `services.caddy.enable` and the
@@ -113,7 +113,7 @@ Note the name overlap: the `system/` directory and the `system` flake output
   system package set transitively. The symptom seen on 2026-10-05 was Chrome
   failing to start (the singleton problem above), not dbus misbehaving. Verify
   `dbus` is healthy before treating its hash change as the cause of anything.
-- One repo in `/srv/repo/nix-lab`: branch `dev` = active development (local-only), branch `main` = public release (the deployed end product, the only branch pushed to GitHub). See `WORKFLOW.md`. GitHub's nix-config is the **rolling release** (`main`).
+- One repo in `/srv/repo/nix-lab`: branch `dev` = active development (also tracked on origin as `origin/dev`), branch `main` = public release (the deployed end product). See `WORKFLOW.md`. GitHub's nix-config is the mirror; `main` is the **rolling release**.
   - **Publish (dev → GitHub):** `git checkout main && git merge dev && git push origin main && git checkout dev`
 
 ## Operating constraints (hard rules — do not "fix" them away)
@@ -168,6 +168,8 @@ Note the name overlap: the `system/` directory and the `system` flake output
     Consumes static config.yaml from /srv/appdata/litellm. Always-on.
   - `ai-common/litellm/litellm-cli.nix` — wires the external `services.litellm-cli` module
     (config layer + admin CLI from the litellm-cli repo).
+  - `kaggle-proxy.nix` — publishes the WSL-hosted Kaggle LLM proxy (arrives on
+    loopback via an SSH reverse tunnel) at `kaggle.home.arpa`.
   - `llama-cpp.nix`, `open-webui.nix`, `opencode.nix`, `whisper.nix` — the
     other AI services. (A `vane-podman.nix` was documented here historically;
     it does not exist in the tree any more.)
