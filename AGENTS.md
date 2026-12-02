@@ -193,10 +193,11 @@ Note the name overlap: the `system/` directory and the `system` flake output
   `litellm-cli config add/remove` -- never re-rendered by rebuild) ->
   `/run/litellm-cli/health.json` (ephemeral, rebuilt each boot).
 - `secrets/` + `.sops.yaml` — sops secrets. Files actually present:
-  `providers.env`, `radius.yaml` (radius-secret + radius-users), `infra.yaml`.
-  `litellm.env` and `opennds.yaml` are documented historically and no longer
-  exist (openNDS was dropped 2026-09-03). All secrets are read at runtime from
-  sops, never baked into the store. Declared in `common/security/sops.nix`.
+  `providers.env`, `radius.yaml` (radius-secret + radius-users). `infra.yaml`
+  was removed (unreferenced; its Cloudflare creds live in `providers.env`), and
+  `litellm.env` / `opennds.yaml` are documented historically only (openNDS was
+  dropped 2026-09-03). All secrets are read at runtime from sops, never baked
+  into the store. Declared in `common/security/sops.nix`.
 - **LiteLLM/Caddy env precedence:** both read the sops `providers.env` first and
   `/srv/appdata/litellm/providers.env` last, so a variable defined in the
   runtime file wins. That file is the ad-hoc provider store (unencrypted, mode
