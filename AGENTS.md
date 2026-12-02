@@ -169,8 +169,8 @@ Note the name overlap: the `system/` directory and the `system` flake output
   - `ai-common/litellm/litellm-cli.nix` — wires the external `services.litellm-cli` module
     (config layer + admin CLI from the litellm-cli repo).
   - `llama-cpp.nix`, `open-webui.nix`, `opencode.nix`, `whisper.nix` — the
-    other AI services. (A `bitrouter.nix` and a `vane-podman.nix` were
-    documented here historically; neither exists in the tree any more.)
+    other AI services. (A `vane-podman.nix` was documented here historically;
+    it does not exist in the tree any more.)
 - `common/network/` — network services (tailscale, zerotier, dnsmasq).
   dnsmasq is imported directly by `common/network/default.nix` so LAN DNS
   survives independently of the AP bundle.
@@ -274,9 +274,9 @@ Note the name overlap: the `system/` directory and the `system` flake output
   (`imports` only). The leaf `.nix` files own their defaults and enable
   themselves; there are no per-leaf `enable` toggles at the directory level.
 - **Bespoke service modules are the exception.** If a module defines a genuinely
-  new service (e.g. `services.bitrouter`), its intrinsic `options` stay in that
+  new service (e.g. `services.foo`), its intrinsic `options` stay in that
   module, but it self-enables with `lib.mkDefault true` so importing turns it on.
-  A profile can still override with a plain `services.bitrouter.enable = false`.
+  A profile can still override with a plain `services.foo.enable = false`.
 - **Cross-module ordering** (e.g. "litellm waits for litellm-render") belongs
   in the dependent module via `systemd.services.<unit>.after`, not in the
   dependency's module reading a custom enable option.
