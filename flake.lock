@@ -24,8 +24,8 @@
     "litellm-cli": {
       "flake": false,
       "locked": {
-        "lastModified": 1794659169,
-        "narHash": "sha256-YoaJMPhUfg1DXwAIS5z0PysV3DhvYhpwfUb2p9T0u8U=",
+        "lastModified": 1796283576,
+        "narHash": "sha256-m76mPYPCWLFFXzH52lMSVkGPNdlpbgQxokHiL4S87EA=",
         "path": "/srv/repo/litellm-cli",
         "type": "path"
       },
