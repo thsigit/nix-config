@@ -7,6 +7,12 @@
 {
   imports = [
     ./cockpit.nix
-    ./darkstat.nix
+    ./smartd.nix
+    ./vnstat.nix
+    ./journald.nix
+    ./ntfy.nix
+    ./glances.nix
+    ./prometheus.nix
+    ./grafana.nix
   ];
 }

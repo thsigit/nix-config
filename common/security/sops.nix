@@ -31,6 +31,24 @@ in
     format = "yaml";
   };
 
+  # Grafana reads these via the $__file{} config provider. The service runs as
+  # the grafana user, so the decrypted files must be readable by it.
+  sops.secrets."grafana-admin-password" = {
+    sopsFile = ../../secrets/grafana.yaml;
+    format = "yaml";
+    owner = "grafana";
+    group = "grafana";
+    mode = "0400";
+  };
+
+  sops.secrets."grafana-secret-key" = {
+    sopsFile = ../../secrets/grafana.yaml;
+    format = "yaml";
+    owner = "grafana";
+    group = "grafana";
+    mode = "0400";
+  };
+
   environment.systemPackages = with pkgs; [
     sops
     age
