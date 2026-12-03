@@ -40,7 +40,8 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    xinit
+    xsel
+    xclip
     xfce4-whiskermenu-plugin
     xfce4-panel-profiles
     bibata-cursors
