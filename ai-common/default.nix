@@ -1,7 +1,7 @@
 # ai-common/default.nix
 #
 # AI gateway stack. Each leaf module owns its own defaults and is always-on
-# when imported (mrtg-style standard) — this file is an index, plus the one
+# when imported (leaf-module convention) — this file is an index, plus the one
 # piece of shared wiring the stack needs that no single leaf owns: hostname
 # resolution for the vhosts the AI services are published under.
 { ... }:

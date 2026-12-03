@@ -160,7 +160,7 @@ Note the name overlap: the `system/` directory and the `system` flake output
 - `settings/` — canonical `user`, `ai`, `directories` (incl. `appdata`).
 - `flake.nix` — defines which machine + profile builds what.
 - `ai-common/` — AI gateway stack; leaf modules are self-contained and
-  always-on when imported (mrtg-style standard); the directory `default.nix`
+  always-on when imported (leaf-module convention); the directory `default.nix`
   is a pure importer. The LiteLLM stack is grouped under `ai-common/litellm/`
   (its own `default.nix` importer + leaf files); other leaves stay flat in
   `ai-common/`. No per-leaf `enable` toggles.

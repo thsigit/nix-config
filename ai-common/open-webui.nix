@@ -1,6 +1,6 @@
 # ai-common/open-webui.nix
 # Open WebUI — nixpkgs service + Caddy vhost (8081 -> chat.home.arpa).
-# Always-on leaf (no enable toggle) following mrtg-style standard.
+# Always-on leaf (no enable toggle) following the leaf-module convention.
 # Upstream module: services.open-webui (nixpkgs). Unfree license — predicate
 # is handled in system/default.nix + profiles/workstation/default.nix.
 

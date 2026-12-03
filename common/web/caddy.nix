@@ -59,10 +59,6 @@ let
       file_server
       encode gzip zstd
     }
-    handle /mrtg* {
-      root * /srv/www
-      file_server
-    }
   '';
 in
 
