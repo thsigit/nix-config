@@ -113,8 +113,8 @@ Note the name overlap: the `system/` directory and the `system` flake output
   system package set transitively. The symptom seen on 2026-10-05 was Chrome
   failing to start (the singleton problem above), not dbus misbehaving. Verify
   `dbus` is healthy before treating its hash change as the cause of anything.
-- One repo in `/srv/repo/nix-lab`: branch `dev` = active development (also tracked on origin as `origin/dev`), branch `main` = public release (the deployed end product). See `WORKFLOW.md`. GitHub's nix-config is the mirror; `main` is the **rolling release**.
-  - **Publish (dev → GitHub):** `git checkout main && git merge dev && git push origin main && git checkout dev`
+- One repo in `/srv/repo/nix-lab`: a single branch, `main`, is both active development and the public rolling release (tracked as `origin/main`). The old `dev` branch was retired on 2026-12-04; see `WORKFLOW.md`. GitHub's nix-config is the mirror; `main` is the **rolling release**.
+  - **Publish:** commit on `main`, then `git push origin main`
 
 ## Operating constraints (hard rules — do not "fix" them away)
 

@@ -147,21 +147,22 @@ Two rules that are deliberate, not oversights:
 
 ## Branching
 
-One repo, two branches:
+One repo, one branch:
 
 ```
-dev   → day-to-day development; tracked on origin as origin/dev
-main  → public release (the deployed end product)
+main  → active development and public rolling release (the deployed end product)
 ```
 
-Publishing is a fast-forward merge, per `WORKFLOW.md`:
+Publishing is a normal push, per `WORKFLOW.md`:
 
 ```bash
-git checkout main && git merge dev && git push origin main && git checkout dev
+git push origin main
 ```
 
 GitHub: [thsigit/nix-config](https://github.com/thsigit/nix-config) — `main` is
 a rolling release of whatever is currently deployed.
+
+The old `dev` branch was retired on 2026-12-04; see `WORKFLOW.md`.
 
 ## Agent notes
 
