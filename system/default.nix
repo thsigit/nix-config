@@ -15,6 +15,7 @@
     ./ssh.nix
     ./shell.nix
     ./power.nix
+    ./nix-bind.nix
   ];
 
   nix = {
