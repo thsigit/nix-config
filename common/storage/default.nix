@@ -4,6 +4,5 @@
   imports = [
     ./samba.nix
     ./vsftpd.nix
-    ./copyparty.nix
   ];
 }

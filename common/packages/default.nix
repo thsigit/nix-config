@@ -59,7 +59,7 @@
 
   environment.systemPackages = with pkgs; [
     bc rink
-    copyparty exiftool
+    exiftool
     curl wget
     tig gh
     go
