@@ -50,6 +50,7 @@
             
                 allowUnfreePredicate = pkg:
                   builtins.elem (nixpkgs.lib.getName pkg) [
+                    "open-webui"
                     "trilium-server"
                   ];
               };
