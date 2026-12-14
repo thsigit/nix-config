@@ -21,7 +21,7 @@ differences between roles are intentional and minimal.
 |---------------|---------------|--------------------------------------|
 | `server`      | `server`      | headless, base daemons, **no AI**    |
 | `ai-gateway`  | `ai-gateway`  | headless + AI stack (litellm, webui) |
-| `workstation` | `workstation` | desktop (XFCE) + AI stack            |
+| `workstation` | `workstation` | desktop (KDE Plasma) + AI stack      |
 | `system`      | `system`      | base layer only (`../../system`)     |
 | `failsafe`    | `failsafe`    | minimal recovery, independent        |
 
@@ -87,17 +87,19 @@ Note the name overlap: the `system/` directory and the `system` flake output
   divergence is deliberate: the AI stack was graduated out of `common/` into
   `ai-common/` precisely so `server` could shed it. Do not re-add `ai-common` to
   `server`'s import list.
-- **The live system runs `#workstation`.** Verified 2026-10-04 by probing the
-  activated toplevel, not by assumption: `google-chrome` and the `xfce4-*` /
-  `sddm` binaries are present in `/run/current-system/sw/bin`, and the AI
+- **The live system runs `#workstation`.** Verified 2026-12-14 by probing the
+  activated toplevel and the running session, not by assumption: generation 293
+  is active, `loginctl` reports `Type=wayland Desktop=KDE`, `kwin_wayland` /
+  `plasmashell` / `display-manager` (SDDM, autologin) are running, and the AI
   services (`litellm`, `open-webui`, `whisper`, `llama-cpp`, `opencode`) plus
-  media/mail containers (`navidrome`, `mailpit`, `linkding`) are running.
-  `hostapd` is absent because `workstation` sets `services.ap.enable = false`.
+  `caddy` are active. `hostapd` is absent because `workstation` sets
+  `services.ap.enable = false`. The desktop was switched from XFCE to KDE Plasma
+  6 (Wayland default, `plasmax11` still selectable) on 2026-12-14.
   So `#workstation` — desktop **and** AI — is what is actually deployed, and
   `#server` is the headless-no-AI alternative, not the current state.
 - Only `#workstation` is ever `switch`ed. To validate the other profiles, use
   `nixos-rebuild build`, not `switch`: switching to `#server` would tear down
-  XFCE, Chrome and the whole AI stack from the live machine.
+  the KDE Plasma desktop, Chrome and the whole AI stack from the live machine.
 - **Chrome will not start after a rebuild, and it is not the rebuild's fault.**
   Symptom: `google-chrome` refuses to launch. Cause: a stale singleton from a
   previous Chrome process (`SingletonLock` is a symlink to a hostname+PID that no

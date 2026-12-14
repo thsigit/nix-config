@@ -80,7 +80,7 @@ graph, the graph is wrong.
 │   ├── failsafe/          #   independent recovery profile
 │   ├── server/            #   system + common
 │   ├── system/            #   system only
-│   └── workstation/       #   system + common + ai-common, + home.nix, packages.nix, xfce4.nix
+│   └── workstation/       #   system + common + ai-common, + home.nix, packages.nix, kde.nix
 ├── secrets/               # SOPS + age encrypted (dotenv/yaml)
 ├── settings/              # Single source of truth: user, paths, domain, network, AP
 └── assets/                # Wallpaper and other static files

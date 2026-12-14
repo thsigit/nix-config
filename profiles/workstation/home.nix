@@ -8,7 +8,7 @@ let
   homeDir = "/home/${user.name}";
 
   # Dotfiles working tree (out-of-store symlinks: live edits survive rebuilds;
-  # GUI/xfconfd changes land in the repo, commit them from /srv/repo/dotfiles).
+  # edits land in the repo, commit them from /srv/repo/dotfiles).
   dotfiles = "/srv/repo/dotfiles";
 in
 {
@@ -33,20 +33,19 @@ in
   };
 
   # Dotfiles-managed config (out-of-store symlinks into /srv/repo/dotfiles).
-  # xfce4: whole dir (xfconfd writes through the symlink into the repo).
+  # KDE Plasma keeps its own state in ~/.config/kde*, ~/.config/plasma*, etc.,
+  # owned by the live session, so nothing desktop-specific is pinned here.
+  # The old XFCE data at /srv/repo/dotfiles/.config/{xfce4,Thunar} is left
+  # untouched on disk; it is simply no longer symlinked into $HOME.
   home.file = {
-    ".config/xfce4".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/xfce4";
     ".config/gh/config.yml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/gh/config.yml";
       force = true;
     };
+    # Still XDG autostart; KDE honours it (entries themselves are XFCE-scoped).
     ".config/autostart".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/autostart";
     ".config/mimeapps.list" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/mimeapps.list";
-      force = true;
-    };
-    ".config/Thunar" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/Thunar";
       force = true;
     };
     ".config/gtk-3.0" = {
@@ -64,7 +63,6 @@ in
     };
   };
 
-  # XFCE desktop settings (wallpaper, backdrop style) are owned by the
-  # dotfiles repo via the .config/xfce4 symlink - no xfconf.settings here,
-  # so rebuilds never revert GUI changes.
+  # No desktop settings are declared here: Plasma owns its configuration in
+  # $HOME, so GUI changes are never reverted by a rebuild.
 }

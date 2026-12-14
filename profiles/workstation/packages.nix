@@ -6,7 +6,6 @@
   environment.systemPackages = with pkgs; [
     deskflow
     firefox
-    blueman
     cudatext
   ];
 }

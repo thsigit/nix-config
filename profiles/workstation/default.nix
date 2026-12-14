@@ -3,7 +3,7 @@
 # (Toshiba Portege R30-C).
 #
 # Composition: `system/` + `common/` + `ai-common/` + the desktop delta
-# (XFCE, home-manager, desktop packages). As of 2026-10-05 it names those
+# (KDE Plasma, home-manager, desktop packages). As of 2026-10-05 it names those
 # three directories itself rather than reaching them through `../ai-gateway`,
 # so no profile in this repo imports another profile.
 #
@@ -26,7 +26,7 @@ in
     ../../common
     ../../ai-common
     home-manager.nixosModules.home-manager
-    ./xfce4.nix
+    ./kde.nix
     ./packages.nix
   ];
 
