@@ -9,7 +9,7 @@
 # needs it; SDDM itself runs a KWin Wayland greeter (set up by the Plasma 6
 # module).
 
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   defaults = import ../../settings;
   inherit (defaults) user;
@@ -37,6 +37,22 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+  };
+
+  # Skip Akonadi/PIM stack and the screen reader daemon; neither is used on
+  # this single-user workstation.
+  programs.kde-pim.enable = lib.mkForce false;
+  services.orca.enable = lib.mkForce false;
+
+  # Disable Baloo file indexing. The baloo packages are part of Plasma 6's
+  # required set (not removable via excludePackages), but indexing itself is off.
+  home-manager.users.${user.name} = _: {
+    xdg.configFile."baloofilerc" = {
+      force = true;
+      text = lib.generators.toINI { } {
+        "Basic Settings".Indexing-Enabled = false;
+      };
+    };
   };
 
   environment.sessionVariables = {

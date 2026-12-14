@@ -1,17 +1,24 @@
 # system/power.nix
-# Power/cpu governor. Machine-specific performance tuning.
+# Thermal and CPU power management. The manual governor/EPP tuning applies
+# only where no desktop power daemon owns the policy (i.e. power-profiles-
+# daemon is off, as on the headless #server). Desktop profiles get PPD from
+# the Plasma module and let it manage governor/EPP.
 
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
+let
+  manualPower = !config.services.power-profiles-daemon.enable;
+in
 {
   # `powersave` lets the CPU idle down to ~400 MHz and burst to max on demand.
   # (`performance` pinned every core at max clock, running hot for no benefit.)
-  powerManagement.cpuFreqGovernor = "powersave";
+  powerManagement.cpuFreqGovernor = lib.mkIf manualPower "powersave";
 
   # Proactively manage thermals: rein in turbo before the SoC gets too hot.
   services.thermald.enable = true;
 
   # Bias the energy/performance hint toward power saving on all cores.
-  systemd.services.cpu-epp = {
+  # Skipped when power-profiles-daemon is active to avoid fighting it.
+  systemd.services.cpu-epp = lib.mkIf manualPower {
     description = "Set CPU energy_performance_preference to balance_power";
     wantedBy = [ "multi-user.target" ];
     after = [ "multi-user.target" ];
