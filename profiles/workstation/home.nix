@@ -42,7 +42,7 @@ in
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/gh/config.yml";
       force = true;
     };
-    # Still XDG autostart; KDE honours it (entries themselves are XFCE-scoped).
+    # XDG autostart; KDE honours entries directly.
     ".config/autostart".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/autostart";
     ".config/mimeapps.list" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/mimeapps.list";
