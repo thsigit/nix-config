@@ -13,6 +13,9 @@
 let
   defaults = import ../../settings;
   inherit (defaults) user;
+
+  cursorTheme = "catppuccin-frappe-blue-cursors";
+  sddmTheme = pkgs.sddm-astronaut;
 in
 
 {
@@ -22,7 +25,11 @@ in
   services.displayManager = {
     # "plasma" is the KWin/Wayland session; "plasmax11" is the X11 fallback.
     defaultSession = "plasma";
-    sddm.enable = true;
+    sddm = {
+      enable = true;
+      theme = "sddm-astronaut-theme";
+      extraPackages = [ pkgs.qt6.qtmultimedia ];
+    };
     autoLogin = {
       enable = true;
       user = user.name;
@@ -53,15 +60,47 @@ in
         "Basic Settings".Indexing-Enabled = false;
       };
     };
+    xdg.configFile."ksplashrc" = {
+      force = true;
+      text = lib.generators.toINI { } {
+        KSplash = {
+          Theme = "None";
+          Engine = "none";
+        };
+      };
+    };
+  };
+
+  environment.etc = {
+    "xdg/kwinrc".text = lib.generators.toINI { } {
+      Plugins.blurEnabled = false;
+    };
+    "xdg/kdeglobals".text = lib.generators.toINI { } {
+      KDE.AnimationDurationFactor = 0;
+    };
+    "xdg/ksplashrc".text = lib.generators.toINI { } {
+      KSplash = {
+        Theme = "None";
+        Engine = "none";
+      };
+    };
+    "xdg/ksmserverrc".text = lib.generators.toINI { } {
+      General.loginMode = "emptySession";
+    };
   };
 
   environment.sessionVariables = {
-    XCURSOR_THEME = "Bibata-Modern-Ice";
+    XCURSOR_THEME = cursorTheme;
     XCURSOR_SIZE = "24";
   };
 
   environment.systemPackages = with pkgs; [
     bibata-cursors
+    catppuccin-gtk
+    catppuccin-kde
+    catppuccin-kvantum
+    catppuccin-cursors.frappeBlue
+    sddmTheme
     vimix-icon-theme
     wl-clipboard
   ];
