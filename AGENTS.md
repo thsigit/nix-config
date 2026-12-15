@@ -87,8 +87,8 @@ Note the name overlap: the `system/` directory and the `system` flake output
   divergence is deliberate: the AI stack was graduated out of `common/` into
   `ai-common/` precisely so `server` could shed it. Do not re-add `ai-common` to
   `server`'s import list.
-- **The live system runs `#workstation`.** Verified 2026-12-14 by probing the
-  activated toplevel and the running session, not by assumption: generation 293
+- **The live system runs `#workstation`.** Verified 2026-12-15 by probing the
+  activated toplevel and the running session, not by assumption: generation 304
   is active, `loginctl` reports `Type=wayland Desktop=KDE`, `kwin_wayland` /
   `plasmashell` / `display-manager` (SDDM, autologin) are running, and the AI
   services (`litellm`, `open-webui`, `whisper`, `llama-cpp`, `opencode`) plus

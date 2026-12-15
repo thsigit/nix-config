@@ -14,7 +14,7 @@ Managed by [Sigit Prasetyo](https://github.com/thsigit).
 | `system`      | `system/`                       | base OS only, no daemons           |
 | `server`      | `system/` + `common/`           | headless, base daemons, **no AI**  |
 | `ai-gateway`  | `system/` + `common/` + `ai-common/` | headless + full AI stack      |
-| `workstation` | `system/` + `common/` + `ai-common/` + desktop | XFCE desktop + AI stack   |
+| `workstation` | `system/` + `common/` + `ai-common/` + desktop | KDE Plasma 6 desktop + AI stack |
 | `failsafe`    | nothing (independent)           | minimal recovery, ignores `system/`|
 
 Roles cascade when you *read* them — `ai-gateway` is `server` plus AI,
@@ -29,9 +29,9 @@ graph, the graph is wrong.
 
 | | |
 |---|---|
-| Live profile | **`workstation`** (XFCE + AI) |
-| NixOS | `26.05.20261002.774debe` (Yarara) |
-| Kernel | `6.18.54` |
+| Live profile | **`workstation`** (KDE Plasma 6 + AI) |
+| NixOS | `26.05.20261209.1a67909` (Yarara) |
+| Kernel | `6.18.67` |
 | `system.stateVersion` | `26.05` |
 
 `#server` is the headless, no-AI *alternative* — not the current state.
@@ -142,8 +142,8 @@ Two rules that are deliberate, not oversights:
 - `sudo` is passwordless for everything **except** `nixos-rebuild`, which
   requires a password (`system/sudo.nix`).
 - Only `#workstation` is ever `switch`ed. Switching to `#server` would tear down
-  XFCE and Chrome from the live machine. To validate any other profile, use
-  `nixos-rebuild build`, not `switch`.
+  KDE Plasma, Chrome and the AI stack from the live machine. To validate any
+  other profile, use `nixos-rebuild build`, not `switch`.
 
 ## Branching
 
