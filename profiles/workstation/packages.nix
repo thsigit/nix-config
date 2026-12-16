@@ -21,8 +21,18 @@ in
 {
   programs.firefox.enable = true;
 
+  # OpenRGB (NixOS wiki): package alone does not set up udev rules
+  # correctly, so enable the service (udev rules, i2c kernel modules
+  # for Intel SMBus, openrgb systemd SDK server on port 6742) AND
+  # install the package explicitly below.
+  services.hardware.openrgb = {
+    enable = true;
+    motherboard = "intel";
+  };
+
   environment.systemPackages = with pkgs; [
     deskflowWithPortalClipboard
     cudatext
+    openrgb
   ];
 }
