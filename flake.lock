@@ -1,5 +1,18 @@
 {
   "nodes": {
+    "google-drive-video-helper": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797409133,
+        "narHash": "sha256-SxovTIY8o1H56Pp0TTOEoLtt8WgODPAZRtq9qKPaZ1g=",
+        "path": "/srv/repo/google-drive-video-helper",
+        "type": "path"
+      },
+      "original": {
+        "path": "/srv/repo/google-drive-video-helper",
+        "type": "path"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -87,6 +100,7 @@
     },
     "root": {
       "inputs": {
+        "google-drive-video-helper": "google-drive-video-helper",
         "home-manager": "home-manager",
         "litellm-cli": "litellm-cli",
         "nixpkgs": "nixpkgs",

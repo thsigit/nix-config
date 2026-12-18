@@ -8,12 +8,12 @@
     "ahci.mobile_lpm_policy=0"
   ];
 
-  services.logind.settings.Login.HandleLidSwitch = "ignore";
+  # services.logind.settings.Login.HandleLidSwitch = "ignore";
 
-  systemd.targets = {
-    sleep.enable = false;
-    suspend.enable = false;
-    hibernate.enable = false;
-    hybrid-sleep.enable = false;
-  };
+  # systemd.targets = {
+  #   sleep.enable = false;
+  #   suspend.enable = false;
+  #   hibernate.enable = false;
+  #   hybrid-sleep.enable = false;
+  # };
 }

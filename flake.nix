@@ -24,6 +24,11 @@
     opencode = {
       url = "github:anomalyco/opencode/v1.19.5";
     };
+
+    google-drive-video-helper = {
+      url = "path:/srv/repo/google-drive-video-helper";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, sops-nix, home-manager, opencode, ... }:
@@ -34,6 +39,7 @@
       commonSpecialArgs = {
         litellmCli = self.inputs.litellm-cli;
         inherit home-manager opencode;
+        googleDriveVideoHelper = self.inputs.google-drive-video-helper;
       };
 
       mkSystem = machine: profile:
