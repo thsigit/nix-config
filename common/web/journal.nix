@@ -1,11 +1,11 @@
-# common/web/nix-journal.nix
+# common/web/journal.nix
 #
 # Zensical static site generator for the codebot technical reports (the
-# journal). Source content lives in /srv/repo/nix-journal (git repo,
+# journal). Source content lives in /srv/repo/journal (git repo,
 # publishable to GitHub Pages). Clean layout, matching blog/article/academic:
 # the site is built into the repo-local site/ dir, then rsynced to the public
-# dir /srv/www/nix-journal. Served locally at homelab.home.arpa/journal and
-# published to GitHub Pages (project site at /nix-journal/).
+# dir /srv/www/journal. Served locally at homelab.home.arpa/journal and
+# published to GitHub Pages (project site at /journal/).
 #
 # Migration note (2026-10-14): the public dir was /srv/www/codebot, a two-way
 # symlink shim -- docs/, overrides/, scripts/ and zensical.toml pointed from
@@ -17,10 +17,10 @@ let
   defaults = import ../../settings;
   inherit (defaults) domain directories;
   inherit (defaults) user;
-  repoDir = "/srv/repo/nix-journal";
+  repoDir = "/srv/repo/journal";
   stageDir = "${repoDir}/build_docs";
   siteDir = "${repoDir}/site";
-  publicDir = "${directories.www}/nix-journal";
+  publicDir = "${directories.www}/journal";
 in
 {
   environment.systemPackages = [ pkgs.zensical pkgs.rsync ];
@@ -30,7 +30,7 @@ in
   ];
 
   systemd.services.zensical-build-journal = {
-    description = "Build Zensical site (nix journal)";
+    description = "Build Zensical site (journal)";
     serviceConfig = {
       Type = "oneshot";
       User = user.name;
@@ -53,7 +53,7 @@ in
   };
 
   systemd.paths.zensical-build-journal = {
-    description = "Watch nix-journal docs for changes";
+    description = "Watch journal docs for changes";
     wantedBy = [ "multi-user.target" ];
     pathConfig = {
       PathModified = "${repoDir}/docs";

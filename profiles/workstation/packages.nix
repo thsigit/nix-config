@@ -6,7 +6,7 @@ let
   # Nixpkgs ships libportal 0.9.1, but deskflow's portal clipboard API
   # (xdp_session_request_clipboard) requires libportal >= 0.10. Without this
   # override, clipboard is compiled out on Wayland and cross-OS copy/paste
-  # breaks. See nix-journal 2026-12-14-kde-plasma-6-...-deskflow-sddm.md.
+  # breaks. See journal 2026-12-14-kde-plasma-6-...-deskflow-sddm.md.
   libportal011 = pkgs.libportal.overrideAttrs (_old: {
     version = "0.11.0";
     src = pkgs.fetchFromGitHub {

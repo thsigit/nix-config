@@ -64,7 +64,7 @@ graph, the graph is wrong.
 │   ├── packages/          #
 │   ├── security/          #   SOPS, internal PKI
 │   ├── storage/           #   samba, vsftpd, copyparty
-│   └── web/               #   caddy, nix-journal, blog, article, academic
+│   └── web/               #   caddy, journal, blog, article, academic
 ├── ai-common/             # AI gateway stack
 │   ├── litellm/           #   litellm.nix, admin.nix, stats.nix, litellm-cli.nix, config.yaml
 │   ├── kaggle-proxy.nix   #   publishes the WSL Kaggle proxy at kaggle.home.arpa
@@ -107,7 +107,7 @@ Layering notes:
   Kaggle LLM proxy is published at `kaggle.home.arpa` (loopback via an SSH
   reverse tunnel).
 - **Writing channels** — zensical-built static sites served via Caddy:
-  `nix-journal` (journal), `blog`, `article`, and `academic`.
+  `journal`, `blog`, `article`, and `academic`.
 - **Internal PKI** — local CA plus a wildcard cert, issued by FreeRADIUS.
 - **Secrets** — SOPS + age, encrypted at rest in `secrets/`. LiteLLM and Caddy
   also read `/srv/appdata/litellm/providers.env` *after* the sops secret, so an
