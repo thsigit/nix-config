@@ -37,7 +37,12 @@ in
       StateDirectoryMode = "0755";
     };
 
-    environment.HOME = "${appdata}/opencode";
+    environment = {
+      HOME = "${appdata}/opencode";
+      OPENCODE_HOST = "homelab";
+      OPENCODE_MACHINE = "portege-r30c";
+      OPENCODE_PROFILE = "workstation";
+    };
   };
 
   systemd.tmpfiles.rules = [
