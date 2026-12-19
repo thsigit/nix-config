@@ -21,4 +21,9 @@
   environment.systemPackages = with pkgs; [
     libva-utils
   ];
+
+  # Suppress BIOS v8.40 ACPI TPLD error for non-existent USB-C port
+  boot.initrd.prepend = [
+    (pkgs.callPackage ./acpi-override.nix {})
+  ];
 }
