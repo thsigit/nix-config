@@ -25,6 +25,9 @@ in
     ../../system
     ../../common
     ../../ai-common
+    # REA/Android toolchain: full headless set plus Android Studio (the only
+    # desktop-requiring piece; see common/rea-tools/README.md).
+    ../../common/rea-tools
     home-manager.nixosModules.home-manager
     ./kde.nix
     ./packages.nix
@@ -40,4 +43,18 @@ in
   # `services.ap` option in the first place. Disabled here so the desktop
   # does not fight `system/networking.nix` over the wireless NIC.
   services.ap.enable = false;
+
+  services.rea-tools = {
+    enable = true;
+    general.enable = true;
+    android = {
+      enable = true;
+      withEmulator = false;
+      withStudio = false;
+    };
+    rea = {
+      enable = true;
+      fullSuite = true;
+    };
+  };
 }
