@@ -30,17 +30,17 @@ graph, the graph is wrong.
 | | |
 |---|---|
 | Live profile | **`workstation`** (KDE Plasma 6 + AI) |
-| NixOS | `26.05.20261209.1a67909` (Yarara) |
+| NixOS | `26.11` (Aroa) |
 | Kernel | `6.18.67` |
 | Bootloader | GRUB 2.12 (UEFI, ESP `/boot`) since 2026-12-22; systemd-boot commented out in `system/boot.nix` |
-| `system.stateVersion` | `26.05` |
+| `system.stateVersion` | `25.11` (system default; keep unless intentionally migrating) |
 
 `#server` is the headless, no-AI *alternative* — not the current state.
 
 ## Layout
 
 ```
-├── flake.nix              # nixpkgs 26.05, sops-nix, home-manager, litellm-cli, opencode
+├── flake.nix              # nixpkgs 26.11, sops-nix, home-manager, litellm-cli, opencode
 ├── system/                # Base OS layer
 │   ├── boot.nix           #   bootloader (GRUB since 2026-12-22; systemd-boot commented out)
 │   ├── kernel.nix         #   kernel + packages
@@ -123,10 +123,10 @@ out of `default.nix`, so they are not currently deployed.
 ## Platform
 
 - `x86_64-linux`
-- NixOS / nixpkgs `nixos-26.05`, `system.stateVersion` `26.05`
+- NixOS / nixpkgs `nixos-26.11` (migrating from 26.05), `system.stateVersion` kept as-is per module
 - Unfree packages allowed: `google-chrome`, `open-webui`, `trilium-server`
 - One permitted insecure package: `pnpm-9.15.9`
-- Home Manager `release-26.05` (workstation only)
+- Home Manager `release-26.11` (workstation only)
 - `litellm-cli` is a **path input** (`path:/srv/repo/litellm-cli`, `flake=false`),
   so editing that repo changes this flake's inputs
 
