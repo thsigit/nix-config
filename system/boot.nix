@@ -5,12 +5,13 @@
 {
   # boot.uki.name = "UKI";
   boot.loader = {
-    systemd-boot = {
-      enable = true;
-      configurationLimit = 20;
-    };
+    # Disabled 2026-12-22: switched to GRUB (block kept for easy toggle-back).
+    # systemd-boot = {
+    #   enable = true;
+    #   configurationLimit = 20;
+    # };
     grub = {
-      enable = false;
+      enable = true; # was: false — enabled 2026-12-22 (systemd-boot commented out above)
       efiSupport = true;
       device = "nodev";
       gfxmodeEfi = "text";
