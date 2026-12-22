@@ -25,11 +25,12 @@ in
     ../../system
     ../../common
     ../../ai-common
-    # REA/Android toolchain: full headless set plus Android Studio (the only
-    # desktop-requiring piece; see common/rea-tools/README.md).
+    # REA/Android toolchain (see common/rea-tools/README.md).
     ../../common/rea-tools
     home-manager.nixosModules.home-manager
-    ./kde.nix
+    # Desktop selected by `my.desktop` (base = XFCE; KDE/Cinnamon via GRUB
+    # specialisations below, or set my.desktop directly for a different base).
+    ./desktop.nix
     ./packages.nix
   ];
 
@@ -37,6 +38,12 @@ in
     useGlobalPkgs = true;
     useUserPackages = true;
     users.${user.name} = import ./home.nix;
+  };
+
+  # Base generation is XFCE; GRUB offers KDE and Cinnamon as specialisations.
+  specialisation = {
+    kde.configuration = { my.desktop = "kde"; };
+    cinnamon.configuration = { my.desktop = "cinnamon"; };
   };
 
   # The AP bundle is declared by `common/ap`, which is what defines the
@@ -50,7 +57,6 @@ in
     android = {
       enable = true;
       withEmulator = false;
-      withStudio = false;
     };
     rea = {
       enable = true;

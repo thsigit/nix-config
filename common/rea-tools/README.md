@@ -4,8 +4,7 @@ Declarative toolchain bundle for reverse-engineering work (REA) and Android app
 development. Lives under `common/` but is **not** imported by
 `common/default.nix`: profiles opt in explicitly (the `ai-common` pattern).
 
-- `#server` → headless set (JDK/Gradle/patchelf, Android SDK + emulator, jadx + suite)
-- `#workstation` → the same **plus Android Studio** (desktop-only, unfree)
+- `#server` / `#workstation` → headless toolchain set (JDK/Gradle/patchelf, Android SDK + emulator, jadx + suite)
 - `#ai-gateway` → nothing (stays lean)
 
 ## The separation (why three files)
@@ -13,7 +12,7 @@ development. Lives under `common/` but is **not** imported by
 | File | Scope | Rule of thumb |
 |------|-------|---------------|
 | `general.nix` | **General purpose**: `jdk21_headless`, `gradle`, `patchelf` | "Would a plain JVM/native dev session want this?" Yes → here. |
-| `android.nix` | **Android-specific**: the SDK derivation, `programs.nix-ld`, `rea-sdk-init`, optional Android Studio | "Does it only exist because of the Android SDK/Google binaries?" Yes → here. |
+| `android.nix` | **Android-specific**: the SDK derivation, `programs.nix-ld`, `rea-sdk-init` | "Does it only exist because of the Android SDK/Google binaries?" Yes → here. |
 | `rea.nix` | **REA-specific**: `jadx`, optional suite (`apktool`, `yara`, `sigrok-cli`, `binwalk`, `unblob`, `rizin`, `radare2`, `ghidra`) | "Does REA's analysis consume it?" Yes → here. |
 
 Deliberate non-duplications (single source of truth):

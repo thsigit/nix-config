@@ -33,16 +33,15 @@ in
   };
 
   # Dotfiles-managed config (out-of-store symlinks into /srv/repo/dotfiles).
-  # KDE Plasma keeps its own state in ~/.config/kde*, ~/.config/plasma*, etc.,
-  # owned by the live session, so nothing desktop-specific is pinned here.
-  # The old XFCE data at /srv/repo/dotfiles/.config/{xfce4,Thunar} is left
-  # untouched on disk; it is simply no longer symlinked into $HOME.
+  # Desktop-specific settings are not symlinked here: XFCE reads its defaults
+  # from /etc/xdg via profiles/workstation/xfce4.nix and writes GUI overrides
+  # into ~/.config/xfce4 as real user files.
   home.file = {
     ".config/gh/config.yml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/gh/config.yml";
       force = true;
     };
-    # XDG autostart; KDE honours entries directly.
+    # XDG autostart entries.
     ".config/autostart".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/autostart";
     ".config/mimeapps.list" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/mimeapps.list";
@@ -62,7 +61,4 @@ in
       force = true;
     };
   };
-
-  # No desktop settings are declared here: Plasma owns its configuration in
-  # $HOME, so GUI changes are never reverted by a rebuild.
 }

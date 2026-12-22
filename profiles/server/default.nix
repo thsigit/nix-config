@@ -5,8 +5,7 @@
   imports = [
     ../../system
     ../../common
-    # REA/Android toolchain: headless set. Android Studio is desktop-only and
-    # is enabled by the workstation profile instead (common/rea-tools/README.md).
+    # REA/Android toolchain (see common/rea-tools/README.md).
     ../../common/rea-tools
   ];
 

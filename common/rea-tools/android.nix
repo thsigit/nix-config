@@ -206,9 +206,7 @@ in
       libraries = [ pkgs.libcxx ];
     };
 
-    environment.systemPackages =
-      [ android-sdk rea-sdk-init ]
-      ++ lib.optionals cfg.android.withStudio [ pkgs.android-studio ];
+    environment.systemPackages = [ android-sdk rea-sdk-init ];
 
     environment.sessionVariables.ANDROID_HOME = "${android-sdk}";
   };

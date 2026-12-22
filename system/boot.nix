@@ -22,7 +22,7 @@
       canTouchEfiVariables = true;
       efiSysMountPoint = "/boot";
     };
-    timeout = 3;
+    timeout = 5;
   };
 
   # Tier-1 mitigation for "switch root target contains no usable init" (cold boot).

@@ -9,7 +9,7 @@
 # needs it; SDDM itself runs a KWin Wayland greeter (set up by the Plasma 6
 # module).
 
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   defaults = import ../../settings;
   inherit (defaults) user;
@@ -18,7 +18,7 @@ let
   sddmTheme = pkgs.sddm-astronaut;
 in
 
-{
+lib.mkIf (config.my.desktop == "kde") {
   services.xserver.enable = true;
   services.desktopManager.plasma6.enable = true;
 

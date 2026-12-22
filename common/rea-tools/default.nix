@@ -14,13 +14,11 @@
 #                   platform-tools, build-tools 35, platform 35, emulator),
 #                   programs.nix-ld so Google's generic-Linux binaries
 #                   (aapt2, adb, emulator, ...) run on NixOS, and optionally
-#                   Android Studio (desktop-only, unfree).
 #   rea.nix      -> REA-specific: jadx, plus the opt-in analysis suite
 #                   (apktool, yara, sigrok-cli, binwalk, unblob, rizin,
 #                   radare2, ghidra) REA's tools can be pointed at.
 #
-# Profiles opt in explicitly (the ai-common pattern): `server` gets the
-# headless set, `workstation` adds Android Studio. `ai-gateway` stays lean.
+# Profiles opt in explicitly (the ai-common pattern). `ai-gateway` stays lean.
 # This module is NOT imported by common/default.nix.
 #
 # Two decisions worth knowing (details in README.md):
@@ -49,9 +47,6 @@
 
       withEmulator = lib.mkEnableOption
         "the Android emulator binary (37.3.10). System images stay a documented runtime step - see README.md";
-
-      withStudio = lib.mkEnableOption
-        "Android Studio (desktop-only, unfree). Enable in desktop profiles only";
     };
 
     rea = {

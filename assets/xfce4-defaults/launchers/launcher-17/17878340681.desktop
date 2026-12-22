@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Name=Screenshot
+Comment=Take screenshots of the entire screen, of the active window or of a region
+Icon=org.xfce.screenshooter
+Exec=xfce4-screenshooter
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=GTK;Utility;
+X-XFCE-Source=file:///nix/store/ysh6j6wbc7nwy6wqg8pa03wcvvvd9crg-xfce4-screenshooter-1.11.3/share/applications/xfce4-screenshooter.desktop
+Path=
