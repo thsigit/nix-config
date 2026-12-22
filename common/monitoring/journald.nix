@@ -4,9 +4,9 @@
 # never push the root filesystem (currently ~80% full) over the edge.
 { ... }:
 {
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-    SystemKeepFree=1G
-    MaxRetentionSec=2week
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "500M";
+    SystemKeepFree = "1G";
+    MaxRetentionSec = "2week";
+  };
 }
