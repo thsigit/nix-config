@@ -32,6 +32,7 @@ graph, the graph is wrong.
 | Live profile | **`workstation`** (KDE Plasma 6 + AI) |
 | NixOS | `26.05.20261209.1a67909` (Yarara) |
 | Kernel | `6.18.67` |
+| Bootloader | GRUB 2.12 (UEFI, ESP `/boot`) since 2026-12-22; systemd-boot commented out in `system/boot.nix` |
 | `system.stateVersion` | `26.05` |
 
 `#server` is the headless, no-AI *alternative* — not the current state.
@@ -41,7 +42,7 @@ graph, the graph is wrong.
 ```
 ├── flake.nix              # nixpkgs 26.05, sops-nix, home-manager, litellm-cli, opencode
 ├── system/                # Base OS layer
-│   ├── boot.nix           #   bootloader, recovery entry
+│   ├── boot.nix           #   bootloader (GRUB since 2026-12-22; systemd-boot commented out)
 │   ├── kernel.nix         #   kernel + packages
 │   ├── locale.nix         #   locale, timezone
 │   ├── networking.nix     #   interfaces, NetworkManager
