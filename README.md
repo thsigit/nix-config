@@ -30,8 +30,8 @@ graph, the graph is wrong.
 | | |
 |---|---|
 | Live profile | **`workstation`** (KDE Plasma 6 + AI) |
-| NixOS | `26.11` (Aroa) |
-| Kernel | `6.18.67` |
+| NixOS | `26.11.20261220.1fbe61b` (Zokor) |
+| Kernel | `6.18.70` (installed; reboot needed if still running previous kernel) |
 | Bootloader | GRUB 2.12 (UEFI, ESP `/boot`) since 2026-12-22; systemd-boot commented out in `system/boot.nix` |
 | `system.stateVersion` | `25.11` (system default; keep unless intentionally migrating) |
 
@@ -53,6 +53,7 @@ graph, the graph is wrong.
 │   ├── bluetooth.nix      #
 │   ├── shell.nix          #
 │   ├── sudo.nix           #   sudo rules (nixos-rebuild requires a password)
+│   ├── swap.nix           #   zram + /swapfile (two-tier swap)
 │   └── grub-failsafe.nix  #   recovery boot path
 ├── common/                # Long-running daemons
 │   ├── ai/                #   deprecated re-export shim → ai-common (unused)
