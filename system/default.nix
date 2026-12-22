@@ -1,5 +1,5 @@
 # system/default.nix
-# Operating system configuration — boot, kernel, locale, networking, users, security.
+# Operating system configuration — boot, kernel, locale, networking, users, security, swap.
 { config, lib, pkgs, ... }:
 {
   imports = [
@@ -15,6 +15,7 @@
     ./ssh.nix
     ./shell.nix
     ./power.nix
+    ./swap.nix
   ];
 
   nix = {

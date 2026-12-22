@@ -38,10 +38,10 @@ The roles cascade; the code does not. Each profile names the layers it wants:
 ```
 
 - `system/` — the base OS layer: boot, kernel, locale, networking, users, ssh,
-  firewall, power, bluetooth, shell, sudo. Leaves: `boot.nix`, `kernel.nix`,
-  `locale.nix`, `networking.nix`, `users.nix`, `ssh.nix`, `sudo.nix`,
-  `firewall.nix`, `power.nix`, `bluetooth.nix`, `shell.nix`,
-  `grub-failsafe.nix`. (`default.nix` is a pure importer.)
+  firewall, power, bluetooth, shell, sudo, swap. Leaves: `boot.nix`,
+  `kernel.nix`, `locale.nix`, `networking.nix`, `users.nix`, `ssh.nix`,
+  `sudo.nix`, `firewall.nix`, `power.nix`, `bluetooth.nix`, `shell.nix`,
+  `grub-failsafe.nix`, `swap.nix`. (`default.nix` is a pure importer.)
 - `common/` — long-running daemons. `default.nix` imports `ap`, `mail`,
   `media`, `monitoring`, `network`, `packages`, `security`, `storage`, `web`.
   It deliberately does **not** import `ai` — the AI stack graduated to
