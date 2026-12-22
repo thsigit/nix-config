@@ -33,8 +33,30 @@ lib.mkIf (config.my.desktop == "cinnamon") {
   # Cinnamon/Nemo settings are stored via dconf.
   programs.dconf.enable = true;
 
+  # Trim redundant Cinnamon apps (the DE framework stays). Keep nemo (shell
+  # integration) and file-roller (archive backend); keep the universal GTK apps
+  # xreader/gnome-calculator/gnome-calendar/onboard (already part of the closure).
+  environment.cinnamon.excludePackages = with pkgs; [
+    gnome-terminal
+    xviewer
+    pix
+    xed-editor
+    celluloid
+    gnome-screenshot
+    bulky
+    warpinator
+  ];
+
   environment.systemPackages = with pkgs; [
     wl-clipboard
     xclip
+    # Universal app set (shared across all DEs). xreader/gnome-calculator/
+    # gnome-calendar/onboard/file-roller already present - keep, do not exclude.
+    xfce4-terminal
+    ristretto
+    thunar
+    parole
+    xfce4-screenshooter
+    remmina
   ];
 }

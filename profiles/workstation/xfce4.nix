@@ -48,6 +48,15 @@ lib.mkIf (config.my.desktop == "xfce") {
     vimix-icon-theme
     wl-clipboard
     xclip
+    # Universal app set (shared across all DEs). ristretto is the shared image
+    # viewer (un-excluded below); xreader/gnome-calculator/gnome-calendar/onboard
+    # come from the Cinnamon tool and remmina replaces krdp.
+    ristretto
+    xreader
+    gnome-calculator
+    gnome-calendar
+    onboard
+    remmina
   ];
 
   # Panel 2 launcher .desktop files.
@@ -102,8 +111,9 @@ lib.mkIf (config.my.desktop == "xfce") {
   };
 
   environment.xfce.excludePackages = with pkgs; [
+    # mousepad: text editor = cudatext (universal, in packages.nix).
+    # ristretto is no longer excluded - it is the shared universal image viewer.
     mousepad
-    ristretto
   ];
 
   # System-wide xfconf channel defaults. xfconfd reads these from

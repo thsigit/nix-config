@@ -94,6 +94,24 @@ lib.mkIf (config.my.desktop == "kde") {
     XCURSOR_SIZE = "24";
   };
 
+  # Trim redundant KDE apps (the DE frameworks/shells stay). The universal GTK
+  # app set below replaces them. Keep aurorae (window decorations) and
+  # plasma-workspace-wallpapers (default wallpapers).
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    konsole
+    gwenview
+    kate
+    dolphin
+    elisa
+    ark
+    okular
+    spectacle
+    khelpcenter
+    krdp
+    ffmpegthumbs
+    plasma-browser-integration
+  ];
+
   environment.systemPackages = with pkgs; [
     bibata-cursors
     catppuccin-gtk
@@ -103,5 +121,16 @@ lib.mkIf (config.my.desktop == "kde") {
     sddmTheme
     vimix-icon-theme
     wl-clipboard
+    # Universal app set (shared across all DEs).
+    xfce4-terminal
+    ristretto
+    thunar
+    parole
+    xfce4-screenshooter
+    xreader
+    gnome-calculator
+    gnome-calendar
+    onboard
+    remmina
   ];
 }
