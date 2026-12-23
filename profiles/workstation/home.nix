@@ -76,9 +76,11 @@ in
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
     };
+    # Cursor name only — the *package* is supplied by the catppuccin cursors
+    # module (home.pointerCursor) to avoid two conflicting cursor builds in the
+    # home environment.
     cursorTheme = {
       name = "catppuccin-mocha-mauve-cursors";
-      package = pkgs.catppuccin-cursors.mochaMauve;
     };
   };
 

@@ -46,7 +46,8 @@ in
       flavour = [ flavor ];
       accents = [ accent ];
     })
-    catppuccin-cursors.mochaMauve
+    # Cursors are installed by the catppuccin/nix home-manager module
+    # (home.pointerCursor), not here, to avoid a duplicate-package conflict.
     (catppuccin-papirus-folders.override {
       accent = accent;
       flavor = flavor;
