@@ -9,12 +9,12 @@
 # needs it; SDDM itself runs a KWin Wayland greeter (set up by the Plasma 6
 # module).
 
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, home-manager, ... }:
 let
   defaults = import ../../settings;
   inherit (defaults) user;
 
-  cursorTheme = "catppuccin-frappe-blue-cursors";
+  cursorTheme = "Bibata-Modern-Classic";
   sddmTheme = pkgs.sddm-astronaut;
 in
 
@@ -69,6 +69,22 @@ lib.mkIf (config.my.desktop == "kde") {
         };
       };
     };
+    # Standardize KDE on the shared Mint-Y look: icons -> Mint-Y-Sand, cursor ->
+    # Bibata-Modern-Classic (via XCURSOR_THEME above), and tint the native KWin
+    # accent toward Mint-Y-Aqua (#1f9ede = 31,158,222). Mint-Y has no KWin
+    # decoration theme, so KDE's own window chrome stays native.
+    home.activation.kdeGlobalsStandardize =
+      home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        KDF="$HOME/.config/kdeglobals"
+        mkdir -p "$(dirname "$KDF")"
+        touch "$KDF"
+        if ! grep -q '^\[Icons\]' "$KDF"; then
+          printf '\n[Icons]\nTheme=Mint-Y-Sand\n' >> "$KDF"
+        fi
+        # Only touch the exact values we own; leave the rest of the file intact.
+        sed -i 's/^Theme=Vimix-ruby$/Theme=Mint-Y-Sand/' "$KDF"
+        sed -i 's/^AccentColor=61,174,233$/AccentColor=31,158,222/' "$KDF"
+      '';
   };
 
   environment.etc = {
@@ -114,6 +130,8 @@ lib.mkIf (config.my.desktop == "kde") {
 
   environment.systemPackages = with pkgs; [
     bibata-cursors
+    mint-themes
+    mint-y-icons
     catppuccin-gtk
     catppuccin-kde
     catppuccin-kvantum

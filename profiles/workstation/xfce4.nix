@@ -43,6 +43,8 @@ lib.mkIf (config.my.desktop == "xfce") {
     xfce4-whiskermenu-plugin
     xfce4-panel-profiles
     bibata-cursors
+    mint-themes
+    mint-y-icons
     catppuccin-cursors.frappeBlue
     catppuccin-gtk
     vimix-icon-theme
