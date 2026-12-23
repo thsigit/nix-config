@@ -6,6 +6,7 @@
 let
   defaults = import ../../settings;
   inherit (defaults) user;
+  cinnamonTheme = import ./cinnamon-theme.nix { inherit pkgs; };
 in
 lib.mkIf (config.my.desktop == "cinnamon") {
   services.xserver = {
@@ -47,22 +48,25 @@ lib.mkIf (config.my.desktop == "cinnamon") {
     warpinator
   ];
 
+  # Mauve (#E0B0FF active / Mocha dark inactive) Cinnamon window decorations.
+  environment.systemPackages = [ cinnamonTheme ];
+
   # Unified catppuccin theming (Mocha/Mauve), applied declaratively via
   # home-manager's `dconf.settings` (writes ~/.config/dconf/user through
   # `dconf load` inside a private dbus-run-session, so it doesn't depend on the
   # graphical session's D-Bus — unlike a bare gsettings activation hook).
-  # GTK/icon/cursor/wm are catppuccin; the Cinnamon *shell* chrome falls back to
-  # Mint-Y-Dark-Purple (closest dark-purple tint to mauve; no official catppuccin
+  # GTK/icon/cursor/wm point at the mauve-border catppuccin theme; the Cinnamon
+  # *shell* chrome falls back to Mint-Y-Dark-Purple (no official catppuccin
   # Cinnamon shell port exists).
   home-manager.users.${user.name} = {
     dconf.settings = {
       "org/cinnamon/desktop/interface" = {
-        gtk-theme = "catppuccin-mocha-mauve-standard";
+        gtk-theme = "catppuccin-mocha-mauve-borders";
         icon-theme = "Papirus-Dark";
         cursor-theme = "catppuccin-mocha-mauve-cursors";
       };
       "org/cinnamon/desktop/wm/preferences" = {
-        theme = "catppuccin-mocha-mauve-standard";
+        theme = "catppuccin-mocha-mauve-borders";
       };
       "org/cinnamon/theme" = {
         name = "Mint-Y-Dark-Purple";
