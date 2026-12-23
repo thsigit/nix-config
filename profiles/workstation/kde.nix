@@ -14,7 +14,6 @@ let
   defaults = import ../../settings;
   inherit (defaults) user;
 
-  cursorTheme = "Bibata-Modern-Classic";
   sddmTheme = pkgs.sddm-astronaut;
 in
 
@@ -69,22 +68,6 @@ lib.mkIf (config.my.desktop == "kde") {
         };
       };
     };
-    # Standardize KDE on the shared Mint-Y look: icons -> Mint-Y-Sand, cursor ->
-    # Bibata-Modern-Classic (via XCURSOR_THEME above), and tint the native KWin
-    # accent toward Mint-Y-Aqua (#1f9ede = 31,158,222). Mint-Y has no KWin
-    # decoration theme, so KDE's own window chrome stays native.
-    home.activation.kdeGlobalsStandardize =
-      home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        KDF="$HOME/.config/kdeglobals"
-        mkdir -p "$(dirname "$KDF")"
-        touch "$KDF"
-        if ! grep -q '^\[Icons\]' "$KDF"; then
-          printf '\n[Icons]\nTheme=Mint-Y-Sand\n' >> "$KDF"
-        fi
-        # Only touch the exact values we own; leave the rest of the file intact.
-        sed -i 's/^Theme=Vimix-ruby$/Theme=Mint-Y-Sand/' "$KDF"
-        sed -i 's/^AccentColor=61,174,233$/AccentColor=31,158,222/' "$KDF"
-      '';
   };
 
   environment.etc = {
@@ -103,11 +86,6 @@ lib.mkIf (config.my.desktop == "kde") {
     "xdg/ksmserverrc".text = lib.generators.toINI { } {
       General.loginMode = "emptySession";
     };
-  };
-
-  environment.sessionVariables = {
-    XCURSOR_THEME = cursorTheme;
-    XCURSOR_SIZE = "24";
   };
 
   # Trim redundant KDE apps (the DE frameworks/shells stay). The universal GTK
@@ -129,26 +107,6 @@ lib.mkIf (config.my.desktop == "kde") {
   ];
 
   environment.systemPackages = with pkgs; [
-    bibata-cursors
-    mint-themes
-    mint-y-icons
-    catppuccin-gtk
-    catppuccin-kde
-    catppuccin-kvantum
-    catppuccin-cursors.frappeBlue
     sddmTheme
-    vimix-icon-theme
-    wl-clipboard
-    # Universal app set (shared across all DEs).
-    xfce4-terminal
-    ristretto
-    thunar
-    parole
-    xfce4-screenshooter
-    xreader
-    gnome-calculator
-    gnome-calendar
-    onboard
-    remmina
   ];
 }

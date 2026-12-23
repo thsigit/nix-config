@@ -2,7 +2,7 @@
 # Cinnamon desktop for the workstation profile. KDE config remains in
 # ./kde.nix for rollback (switch the import in default.nix).
 
-{ config, lib, pkgs, home-manager, ... }:
+{ config, lib, pkgs, ... }:
 let
   defaults = import ../../settings;
   inherit (defaults) user;
@@ -46,35 +46,4 @@ lib.mkIf (config.my.desktop == "cinnamon") {
     bulky
     warpinator
   ];
-
-  environment.systemPackages = with pkgs; [
-    wl-clipboard
-    xclip
-    # Universal app set (shared across all DEs). xreader/gnome-calculator/
-    # gnome-calendar/onboard/file-roller already present - keep, do not exclude.
-    xfce4-terminal
-    ristretto
-    thunar
-    parole
-    xfce4-screenshooter
-    remmina
-  ];
-
-  # Declarative Cinnamon theming: pin the shared Mint-Y look so it survives a
-  # clean dconf / fresh user profile. Cursor = Bibata-Modern-Classic, icons =
-  # Mint-Y-Sand, GTK/window app theme = Mint-Y-Aqua, WM decoration = Mint-Y,
-  # and the Cinnamon shell/desktop-icon theme = Mint-Y-Dark-Aqua.
-  # Applied via a home-manager activation running gsettings into the user dconf
-  # database (the NixOS `programs.dconf` service is enabled above for Cinnamon).
-  home-manager.users.${user.name} = {
-    home.activation.cinnamonThemeStandardize =
-      home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        export GSETTINGS_BACKEND=dconf
-        gsettings set org.cinnamon.desktop.interface cursor-theme "Bibata-Modern-Classic"
-        gsettings set org.cinnamon.desktop.interface icon-theme "Mint-Y-Sand"
-        gsettings set org.cinnamon.desktop.interface gtk-theme "Mint-Y-Aqua"
-        gsettings set org.cinnamon.desktop.wm.preferences theme "Mint-Y"
-        gsettings set org.cinnamon.theme name "Mint-Y-Dark-Aqua"
-      '';
-  };
 }

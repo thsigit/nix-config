@@ -42,23 +42,6 @@ lib.mkIf (config.my.desktop == "xfce") {
   environment.systemPackages = with pkgs; [
     xfce4-whiskermenu-plugin
     xfce4-panel-profiles
-    bibata-cursors
-    mint-themes
-    mint-y-icons
-    catppuccin-cursors.frappeBlue
-    catppuccin-gtk
-    vimix-icon-theme
-    wl-clipboard
-    xclip
-    # Universal app set (shared across all DEs). ristretto is the shared image
-    # viewer (un-excluded below); xreader/gnome-calculator/gnome-calendar/onboard
-    # come from the Cinnamon tool and remmina replaces krdp.
-    ristretto
-    xreader
-    gnome-calculator
-    gnome-calendar
-    onboard
-    remmina
   ];
 
   # Panel 2 launcher .desktop files.
