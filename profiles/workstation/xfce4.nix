@@ -121,6 +121,9 @@ lib.mkIf (config.my.desktop == "xfce") {
       '';
     };
 
+    # catppuccin-gtk ships only xfwm4/themerc (no titlebar/border PNG assets),
+    # so xfwm4 cannot draw decorations with it. Use Mint-Y-Dark-Purple's full
+    # xfwm4 asset set for mauve-tinted window borders instead.
     xdg.configFile."xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml" = {
       force = true;
       text = ''
@@ -128,7 +131,7 @@ lib.mkIf (config.my.desktop == "xfce") {
 
         <channel name="xfwm4" version="1.0">
           <property name="general" type="empty">
-            <property name="theme" type="string" value="catppuccin-mocha-mauve-standard"/>
+            <property name="theme" type="string" value="Mint-Y-Dark-Purple"/>
           </property>
         </channel>
       '';

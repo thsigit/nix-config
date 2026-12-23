@@ -47,26 +47,26 @@ lib.mkIf (config.my.desktop == "cinnamon") {
     warpinator
   ];
 
-  # Unified catppuccin theming (Mocha/Mauve). Cinnamon persists its settings in
-  # dconf, so apply them via gsettings on activation. The GTK/icon/cursor themes
-  # are catppuccin; the Cinnamon *shell* chrome falls back to a dark Mint-Y
-  # shell (no official catppuccin Cinnamon shell port exists).
-  # User requested "Mint-Y-yaru" — not present on this system; using the
-  # closest available dark-purple tint (Mint-Y-Dark-Purple) to match mauve.
+  # Unified catppuccin theming (Mocha/Mauve), applied declaratively via
+  # home-manager's `dconf.settings` (writes ~/.config/dconf/user through
+  # `dconf load` inside a private dbus-run-session, so it doesn't depend on the
+  # graphical session's D-Bus — unlike a bare gsettings activation hook).
+  # GTK/icon/cursor/wm are catppuccin; the Cinnamon *shell* chrome falls back to
+  # Mint-Y-Dark-Purple (closest dark-purple tint to mauve; no official catppuccin
+  # Cinnamon shell port exists).
   home-manager.users.${user.name} = {
-    home.activation.cinnamonThemeCatppuccin =
-      home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        # Best-effort: don't fail the whole HM activation if gsettings/dbus isn't
-        # available (runs as a systemd user service at boot). Use an absolute path
-        # so PATH doesn't matter.
-        export GSETTINGS_BACKEND=dconf
-        if command -v ${pkgs.glib.bin}/bin/gsettings >/dev/null 2>&1; then
-          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.interface gtk-theme "catppuccin-mocha-mauve-standard" || true
-          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.interface icon-theme "Papirus-Dark" || true
-          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.interface cursor-theme "catppuccin-mocha-mauve-cursors" || true
-          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.wm.preferences theme "catppuccin-mocha-mauve-standard" || true
-          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.theme name "Mint-Y-Dark-Purple" || true
-        fi
-      '';
+    dconf.settings = {
+      "org/cinnamon/desktop/interface" = {
+        gtk-theme = "catppuccin-mocha-mauve-standard";
+        icon-theme = "Papirus-Dark";
+        cursor-theme = "catppuccin-mocha-mauve-cursors";
+      };
+      "org/cinnamon/desktop/wm/preferences" = {
+        theme = "catppuccin-mocha-mauve-standard";
+      };
+      "org/cinnamon/theme" = {
+        name = "Mint-Y-Dark-Purple";
+      };
+    };
   };
 }

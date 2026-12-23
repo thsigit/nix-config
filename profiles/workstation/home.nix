@@ -41,10 +41,13 @@ in
     # Qt widgets (KDE dialogs, Bluetooth/network applets, etc.).
     kvantum.enable = true;
 
-    # Shared terminal (the universal app set).
-    xfce4-terminal.enable = true;
+    # Note: catppuccin.xfce4-terminal is intentionally NOT enabled. Its module
+    # installs an xfconf activation hook (xfconf-query over a session dbus) that
+    # fails at boot on Cinnamon/KDE and breaks home-manager-sigit.service. The
+    # Mocha terminal colors are instead written declaratively via xdg.configFile
+    # ("xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml") below.
 
-    # Note: catppuccin " Firefox is intentionally NOT enabled. The user already
+    # Note: catppuccin Firefox is intentionally NOT enabled. The user already
     # has a real Firefox profile (~/.config/mozilla/firefox/fd6ODl6f.Profile 1)
     # and the HM-managed profile would clobber profiles.ini. Firefox's content
     # theming is left to the user/base theme.
@@ -105,6 +108,34 @@ in
         gtk-application-prefer-dark-theme=true
       '';
       force = true;
+    };
+
+    # Declarative xfce4-terminal Mocha palette (replaces the catppuccin
+    # xfce4-terminal module's xfconf-query activation). Preserves the user's
+    # existing font/misc settings alongside the catppuccin colors.
+    ".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml" = {
+      force = true;
+      text = ''
+        <?xml version="1.1" encoding="UTF-8"?>
+
+        <channel name="xfce4-terminal" version="1.0">
+          <property name="font-name" type="string" value="Monospace 11"/>
+          <property name="misc-menubar-default" type="bool" value="true"/>
+          <property name="misc-borders-default" type="bool" value="true"/>
+          <property name="misc-toolbar-default" type="bool" value="true"/>
+          <property name="misc-show-unsafe-paste-dialog" type="bool" value="false"/>
+          <property name="color-background" type="string" value="#1e1e2e"/>
+          <property name="color-cursor" type="string" value="#f5e0dc"/>
+          <property name="color-cursor-foreground" type="string" value="#11111b"/>
+          <property name="color-cursor-use-default" type="bool" value="false"/>
+          <property name="color-foreground" type="string" value="#cdd6f4"/>
+          <property name="color-palette" type="string" value="#45475a;#f38ba8;#a6e3a1;#f9e2af;#89b4fa;#f5c2e7;#94e2d5;#bac2de;#585b70;#f38ba8;#a6e3a1;#f9e2af;#89b4fa;#f5c2e7;#94e2d5;#a6adc8"/>
+          <property name="color-selection" type="string" value="#cdd6f4"/>
+          <property name="color-selection-background" type="string" value="#585b70"/>
+          <property name="color-selection-use-default" type="bool" value="false"/>
+          <property name="tab-activity-color" type="string" value="#fab387"/>
+        </channel>
+      '';
     };
 
     ".config/gh/config.yml" = {
