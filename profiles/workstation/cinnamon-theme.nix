@@ -29,25 +29,31 @@ let
     @define-color wm_highlight rgba(255, 255, 255, 0.25);
   '';
 
+  # GTK3's CSS parser does not support `!important`; use higher specificity
+  # than catppuccin's `.titlebar.default-decoration` and append last so the
+  # cascade picks these rules. Muffin's frame path is
+  # `window.ssd > headerbar.titlebar.horizontal.default-decoration`.
   cssOverrides = ''
     /* Mauve active / Mocha dark inactive window decorations (#E0B0FF) */
-    headerbar,
-    .titlebar,
-    headerbar.default-decoration,
+    window.ssd > headerbar.titlebar.horizontal.default-decoration,
+    headerbar.titlebar.default-decoration,
     .titlebar.default-decoration,
-    box.vertical headerbar {
-      background-color: #e0b0ff !important;
-      color: #11111b !important;
-      border-color: #c79ae8 !important;
+    headerbar.default-decoration,
+    .titlebar,
+    headerbar {
+      background-color: #e0b0ff;
+      color: #11111b;
+      border-color: #c79ae8;
     }
-    headerbar:backdrop,
-    .titlebar:backdrop,
-    headerbar.default-decoration:backdrop,
+    window.ssd > headerbar.titlebar.horizontal.default-decoration:backdrop,
+    headerbar.titlebar.default-decoration:backdrop,
     .titlebar.default-decoration:backdrop,
-    box.vertical headerbar:backdrop {
-      background-color: #1e1e2e !important;
-      color: #a6adc8 !important;
-      border-color: #1e1e2e !important;
+    headerbar.default-decoration:backdrop,
+    .titlebar:backdrop,
+    headerbar:backdrop {
+      background-color: #1e1e2e;
+      color: #a6adc8;
+      border-color: #1e1e2e;
     }
   '';
 in
