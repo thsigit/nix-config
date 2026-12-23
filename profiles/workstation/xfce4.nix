@@ -60,21 +60,78 @@ lib.mkIf (config.my.desktop == "xfce") {
     home.file.".local/share/applications/xfce4-web-browser.desktop".source =
       ../../assets/xfce4-defaults/xfce4-web-browser.desktop;
 
-    # Per-user xfconf settings. These are written to
-    # ~/.config/xfce4/xfconf/xfce-perchannel-xml/ and therefore override the
-    # system /etc/xdg defaults (which is exactly what we want: the per-user
-    # file is what xfconfd actually applies).
-    xfconf.settings = {
-      xsettings = {
-        "/Net/ThemeName" = "catppuccin-mocha-mauve-standard";
-        "/Net/IconThemeName" = "Papirus-Dark";
-        "/Gtk/CursorThemeName" = "catppuccin-mocha-mauve-cursors";
-        "/Gtk/CursorThemeSize" = 24;
-        "/Gtk/ColorScheme" = "prefer-dark";
-      };
-      xfwm4 = {
-        "/general/theme" = "catppuccin-mocha-mauve-standard";
-      };
+    # Per-user xfconf settings as declarative files (force). We deliberately do
+    # NOT use HM's `xfconf.settings` here: that activates via xfconf-query over a
+    # session dbus, which races/fails at boot (and even ran on KDE), fatally
+    # breaking home-manager-sigit.service. Writing the channel XMLs directly is
+    # deterministic and matches how kdeglobals is applied.
+    #
+    # NOTE: xfconfd may rewrite these files at runtime (user tweaks via GUI);
+    # the next activation will restore the catppuccin defaults. This is the same
+    # trade-off as the rest of our declarative theming.
+    xdg.configFile."xfce4/xfconf/xfce-perchannel-xml/xsettings.xml" = {
+      force = true;
+      text = ''
+        <?xml version="1.1" encoding="UTF-8"?>
+
+        <channel name="xsettings" version="1.0">
+          <property name="Net" type="empty">
+            <property name="ThemeName" type="string" value="catppuccin-mocha-mauve-standard"/>
+            <property name="IconThemeName" type="string" value="Papirus-Dark"/>
+            <property name="DoubleClickTime" type="empty"/>
+            <property name="DoubleClickDistance" type="empty"/>
+            <property name="DndDragThreshold" type="empty"/>
+            <property name="CursorBlink" type="empty"/>
+            <property name="CursorBlinkTime" type="empty"/>
+            <property name="SoundThemeName" type="empty"/>
+            <property name="EnableEventSounds" type="empty"/>
+            <property name="EnableInputFeedbackSounds" type="empty"/>
+          </property>
+          <property name="Xft" type="empty">
+            <property name="DPI" type="empty"/>
+            <property name="Antialias" type="empty"/>
+            <property name="Hinting" type="empty"/>
+            <property name="HintStyle" type="empty"/>
+            <property name="RGBA" type="empty"/>
+          </property>
+          <property name="Gtk" type="empty">
+            <property name="CanChangeAccels" type="empty"/>
+            <property name="ColorPalette" type="empty"/>
+            <property name="FontName" type="empty"/>
+            <property name="MonospaceFontName" type="empty"/>
+            <property name="IconSizes" type="empty"/>
+            <property name="KeyThemeName" type="empty"/>
+            <property name="MenuImages" type="bool" value="true"/>
+            <property name="ButtonImages" type="bool" value="true"/>
+            <property name="MenuBarAccel" type="empty"/>
+            <property name="CursorThemeName" type="string" value="catppuccin-mocha-mauve-cursors"/>
+            <property name="CursorThemeSize" type="int" value="24"/>
+            <property name="DecorationLayout" type="empty"/>
+            <property name="DialogsUseHeader" type="empty"/>
+            <property name="TitlebarMiddleClick" type="empty"/>
+            <property name="ColorScheme" type="string" value="prefer-dark"/>
+          </property>
+          <property name="Gdk" type="empty">
+            <property name="WindowScalingFactor" type="empty"/>
+          </property>
+          <property name="Xfce" type="empty">
+            <property name="SyncThemes" type="bool" value="true"/>
+          </property>
+        </channel>
+      '';
+    };
+
+    xdg.configFile."xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml" = {
+      force = true;
+      text = ''
+        <?xml version="1.1" encoding="UTF-8"?>
+
+        <channel name="xfwm4" version="1.0">
+          <property name="general" type="empty">
+            <property name="theme" type="string" value="catppuccin-mocha-mauve-standard"/>
+          </property>
+        </channel>
+      '';
     };
 
     home.activation.xfcePanelLaunchers =

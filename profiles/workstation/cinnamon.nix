@@ -49,17 +49,24 @@ lib.mkIf (config.my.desktop == "cinnamon") {
 
   # Unified catppuccin theming (Mocha/Mauve). Cinnamon persists its settings in
   # dconf, so apply them via gsettings on activation. The GTK/icon/cursor themes
-  # are catppuccin; the Cinnamon *shell* chrome falls back to dark Mint-Y-Dark
-  # (no official catppuccin shell port exists).
+  # are catppuccin; the Cinnamon *shell* chrome falls back to a dark Mint-Y
+  # shell (no official catppuccin Cinnamon shell port exists).
+  # User requested "Mint-Y-yaru" — not present on this system; using the
+  # closest available dark-purple tint (Mint-Y-Dark-Purple) to match mauve.
   home-manager.users.${user.name} = {
     home.activation.cinnamonThemeCatppuccin =
       home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        # Best-effort: don't fail the whole HM activation if gsettings/dbus isn't
+        # available (runs as a systemd user service at boot). Use an absolute path
+        # so PATH doesn't matter.
         export GSETTINGS_BACKEND=dconf
-        gsettings set org.cinnamon.desktop.interface gtk-theme "catppuccin-mocha-mauve-standard"
-        gsettings set org.cinnamon.desktop.interface icon-theme "Papirus-Dark"
-        gsettings set org.cinnamon.desktop.interface cursor-theme "catppuccin-mocha-mauve-cursors"
-        gsettings set org.cinnamon.desktop.wm.preferences theme "catppuccin-mocha-mauve-standard"
-        gsettings set org.cinnamon.theme name "Mint-Y-Dark"
+        if command -v ${pkgs.glib.bin}/bin/gsettings >/dev/null 2>&1; then
+          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.interface gtk-theme "catppuccin-mocha-mauve-standard" || true
+          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.interface icon-theme "Papirus-Dark" || true
+          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.interface cursor-theme "catppuccin-mocha-mauve-cursors" || true
+          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.desktop.wm.preferences theme "catppuccin-mocha-mauve-standard" || true
+          ${pkgs.glib.bin}/bin/gsettings set org.cinnamon.theme name "Mint-Y-Dark-Purple" || true
+        fi
       '';
   };
 }
