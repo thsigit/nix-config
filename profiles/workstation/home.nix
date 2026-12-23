@@ -44,62 +44,20 @@ in
     # Shared terminal (the universal app set).
     xfce4-terminal.enable = true;
 
-    # Firefox via the home-manager-managed profile below. `force` acknowledges
-    # that the Firefox Color extension settings override the HM default.
-    firefox = {
-      enable = true;
-      profiles.default = {
-        enable = true;
-        force = true;
-      };
-    };
+    # Note: catppuccin " Firefox is intentionally NOT enabled. The user already
+    # has a real Firefox profile (~/.config/mozilla/firefox/fd6ODl6f.Profile 1)
+    # and the HM-managed profile would clobber profiles.ini. Firefox's content
+    # theming is left to the user/base theme.
   };
 
   # Explicitly enable the pointer cursor (the catppuccin cursors module sets its
   # name; this silences the HM deprecation warning).
   home.pointerCursor.enable = true;
 
-  # Declarative GTK theme/icon/cursor for the user. Home-manager writes
-  # ~/.config/gtk-3.0/settings.ini (and gtk-4.0) on every activation so a DE
-  # or app clobbering the file is corrected at the next rebuild/switch. This
-  # replaces the old dotfiles symlink, which was being overwritten in place.
-  gtk = {
-    enable = true;
-    theme = {
-      name = "catppuccin-mocha-mauve-standard";
-      package = pkgs.catppuccin-gtk.override {
-        variant = "mocha";
-        accents = [ "mauve" ];
-      };
-    };
-    iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
-    };
-    # Cursor name only — the *package* is supplied by the catppuccin cursors
-    # module (home.pointerCursor) to avoid two conflicting cursor builds in the
-    # home environment.
-    cursorTheme = {
-      name = "catppuccin-mocha-mauve-cursors";
-    };
-  };
-
   # Route Qt styling through KVantum so Qt apps pick up the catppuccin theme.
   qt = {
     enable = true;
     style.name = "kvantum";
-  };
-
-  # HM-managed Firefox profile for the catppuccin (Firefox Color) theme. No
-  # profile exists yet on this host, so creating one is safe. Keep on ESR to
-  # match the NixOS-level `programs.firefox` (packages.nix).
-  programs.firefox = {
-    enable = true;
-    package = pkgs.firefox-esr;
-    profiles.default = {
-      id = 0;
-      name = "default";
-    };
   };
 
   programs.git = {
@@ -110,11 +68,45 @@ in
     };
   };
 
-  # Dotfiles-managed config (out-of-store symlinks into /srv/repo/dotfiles).
-  # Desktop-specific settings are not symlinked here: XFCE reads its defaults
-  # from /etc/xdg via profiles/workstation/xfce4.nix and writes GUI overrides
-  # into ~/.config/xfce4 as real user files.
+  # Home files: dotfiles-managed config (out-of-store symlinks into
+  # /srv/repo/dotfiles) merged with the declarative GTK theme/icon/cursor files
+  # (written with force so they win over any pre-existing unmanaged file).
   home.file = {
+    # GTK theme/icon/cursor (catppuccin Mocha/Mauve). Written directly with
+    # force rather than via the `gtk` HM module, which refuses to clobber real
+    # settings.ini / .gtkrc-2.0 files.
+    ".gtkrc-2.0" = {
+      text = ''
+        gtk-theme-name="catppuccin-mocha-mauve-standard"
+        gtk-icon-theme-name="Papirus-Dark"
+        gtk-cursor-theme-name="catppuccin-mocha-mauve-cursors"
+        gtk-cursor-theme-size=24
+      '';
+      force = true;
+    };
+    ".config/gtk-3.0/settings.ini" = {
+      text = ''
+        [Settings]
+        gtk-theme-name=catppuccin-mocha-mauve-standard
+        gtk-icon-theme-name=Papirus-Dark
+        gtk-cursor-theme-name=catppuccin-mocha-mauve-cursors
+        gtk-cursor-theme-size=24
+        gtk-application-prefer-dark-theme=true
+      '';
+      force = true;
+    };
+    ".config/gtk-4.0/settings.ini" = {
+      text = ''
+        [Settings]
+        gtk-theme-name=catppuccin-mocha-mauve-standard
+        gtk-icon-theme-name=Papirus-Dark
+        gtk-cursor-theme-name=catppuccin-mocha-mauve-cursors
+        gtk-cursor-theme-size=24
+        gtk-application-prefer-dark-theme=true
+      '';
+      force = true;
+    };
+
     ".config/gh/config.yml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/gh/config.yml";
       force = true;
@@ -125,10 +117,6 @@ in
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/mimeapps.list";
       force = true;
     };
-    # NOTE: GTK theming no longer comes from dotfiles here — it is managed
-    # declaratively by the `gtk` module above (theme/icon/cursor), so it is not
-    # subject to being overwritten. (dotfiles/.config/gtk-3.0 still exists for
-    # bookmarks etc. if needed.)
     ".config/wakectl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/wakectl";
     ".config/cudatext".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/cudatext";
     ".config/Deskflow/Deskflow.conf".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/Deskflow.conf";
