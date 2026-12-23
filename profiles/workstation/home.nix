@@ -59,6 +59,29 @@ in
   # name; this silences the HM deprecation warning).
   home.pointerCursor.enable = true;
 
+  # Declarative GTK theme/icon/cursor for the user. Home-manager writes
+  # ~/.config/gtk-3.0/settings.ini (and gtk-4.0) on every activation so a DE
+  # or app clobbering the file is corrected at the next rebuild/switch. This
+  # replaces the old dotfiles symlink, which was being overwritten in place.
+  gtk = {
+    enable = true;
+    theme = {
+      name = "catppuccin-mocha-mauve-standard";
+      package = pkgs.catppuccin-gtk.override {
+        variant = "mocha";
+        accents = [ "mauve" ];
+      };
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+    cursorTheme = {
+      name = "catppuccin-mocha-mauve-cursors";
+      package = pkgs.catppuccin-cursors.mochaMauve;
+    };
+  };
+
   # Route Qt styling through KVantum so Qt apps pick up the catppuccin theme.
   qt = {
     enable = true;
@@ -100,10 +123,10 @@ in
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/mimeapps.list";
       force = true;
     };
-    ".config/gtk-3.0" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/gtk-3.0";
-      force = true;
-    };
+    # NOTE: GTK theming no longer comes from dotfiles here — it is managed
+    # declaratively by the `gtk` module above (theme/icon/cursor), so it is not
+    # subject to being overwritten. (dotfiles/.config/gtk-3.0 still exists for
+    # bookmarks etc. if needed.)
     ".config/wakectl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/wakectl";
     ".config/cudatext".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/cudatext";
     ".config/Deskflow/Deskflow.conf".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.config/Deskflow.conf";

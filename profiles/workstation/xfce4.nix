@@ -60,6 +60,23 @@ lib.mkIf (config.my.desktop == "xfce") {
     home.file.".local/share/applications/xfce4-web-browser.desktop".source =
       ../../assets/xfce4-defaults/xfce4-web-browser.desktop;
 
+    # Per-user xfconf settings. These are written to
+    # ~/.config/xfce4/xfconf/xfce-perchannel-xml/ and therefore override the
+    # system /etc/xdg defaults (which is exactly what we want: the per-user
+    # file is what xfconfd actually applies).
+    xfconf.settings = {
+      xsettings = {
+        "/Net/ThemeName" = "catppuccin-mocha-mauve-standard";
+        "/Net/IconThemeName" = "Papirus-Dark";
+        "/Gtk/CursorThemeName" = "catppuccin-mocha-mauve-cursors";
+        "/Gtk/CursorThemeSize" = 24;
+        "/Gtk/ColorScheme" = "prefer-dark";
+      };
+      xfwm4 = {
+        "/general/theme" = "catppuccin-mocha-mauve-standard";
+      };
+    };
+
     home.activation.xfcePanelLaunchers =
       home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         # Copy the seed .desktop for each launcher, then make it writable.

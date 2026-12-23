@@ -57,12 +57,20 @@ lib.mkIf (config.my.desktop == "kde") {
   };
 
   home-manager.users.${user.name} = _: {
-    # Re-assert the color scheme on login so a fresh/new profile picks it up
-    # even if ~/.config/kdeglobals overrides the /etc/xdg default above.
-    home.activation.kdeThemeCatppuccin =
-      home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-colorscheme "Catppuccin-Mocha" || true
-      '';
+    # Per-user kdeglobals. This is what Plasma actually reads (it overrides the
+    # /etc/xdg default), and the color-scheme name matches the installed
+    # catppuccin-kde package ("CatppuccinMochaMauve").
+    xdg.configFile."kdeglobals" = {
+      force = true;
+      text = lib.generators.toINI { } {
+        General = {
+          ColorScheme = "CatppuccinMochaMauve";
+          Name = "Catppuccin Mocha Mauve";
+        };
+        Icons.Theme = "Papirus-Dark";
+        KDE.AnimationDurationFactor = 0;
+      };
+    };
     xdg.configFile."baloofilerc" = {
       force = true;
       text = lib.generators.toINI { } {
@@ -86,8 +94,8 @@ lib.mkIf (config.my.desktop == "kde") {
     };
     "xdg/kdeglobals".text = lib.generators.toINI { } {
       General = {
-        ColorScheme = "Catppuccin-Mocha";
-        Name = "Catppuccin-Mocha";
+        ColorScheme = "CatppuccinMochaMauve";
+        Name = "Catppuccin Mocha Mauve";
       };
       Icons.Theme = "Papirus-Dark";
       KDE.AnimationDurationFactor = 0;
