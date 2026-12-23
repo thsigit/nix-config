@@ -15,7 +15,7 @@
 # but the *code* does not. Each profile lists the layers it wants. See
 # AGENTS.md, "Layering".
 
-{ home-manager, ... }:
+{   home-manager, catppuccin, ... }:
 let
   defaults = import ../../settings;
   inherit (defaults) user;
@@ -32,11 +32,15 @@ in
     # specialisations below, or set my.desktop directly for a different base).
     ./desktop.nix
     ./packages.nix
+    # Unified catppuccin theming across the three DEs (boot/login screens,
+    # GTK/Kvantum/cursor + per-DE wiring).
+    ./theming.nix
   ];
 
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
+    extraSpecialArgs = { inherit catppuccin; };
     users.${user.name} = import ./home.nix;
   };
 

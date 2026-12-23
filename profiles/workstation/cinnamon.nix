@@ -2,7 +2,7 @@
 # Cinnamon desktop for the workstation profile. KDE config remains in
 # ./kde.nix for rollback (switch the import in default.nix).
 
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, home-manager, ... }:
 let
   defaults = import ../../settings;
   inherit (defaults) user;
@@ -46,4 +46,20 @@ lib.mkIf (config.my.desktop == "cinnamon") {
     bulky
     warpinator
   ];
+
+  # Unified catppuccin theming (Mocha/Mauve). Cinnamon persists its settings in
+  # dconf, so apply them via gsettings on activation. The GTK/icon/cursor themes
+  # are catppuccin; the Cinnamon *shell* chrome falls back to dark Mint-Y-Dark
+  # (no official catppuccin shell port exists).
+  home-manager.users.${user.name} = {
+    home.activation.cinnamonThemeCatppuccin =
+      home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        export GSETTINGS_BACKEND=dconf
+        gsettings set org.cinnamon.desktop.interface gtk-theme "catppuccin-mocha-mauve-standard"
+        gsettings set org.cinnamon.desktop.interface icon-theme "Papirus-Dark"
+        gsettings set org.cinnamon.desktop.interface cursor-theme "catppuccin-mocha-mauve-cursors"
+        gsettings set org.cinnamon.desktop.wm.preferences theme "catppuccin-mocha-mauve-standard"
+        gsettings set org.cinnamon.theme name "Mint-Y-Dark"
+      '';
+  };
 }

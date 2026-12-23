@@ -1,6 +1,6 @@
 # profiles/workstation/home.nix
 # Home-manager user config for sigit.
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, catppuccin, ... }:
 
 let
   defaults = import ../../settings;
@@ -12,6 +12,11 @@ let
   dotfiles = "/srv/repo/dotfiles";
 in
 {
+  imports = [
+    # catppuccin/nix home-manager module (provides programs.catppuccin).
+    catppuccin.homeModules.catppuccin
+  ];
+
   home = {
     username = user.name;
     homeDirectory = homeDir;
@@ -23,6 +28,54 @@ in
   };
 
   programs.home-manager.enable = true;
+
+  # catppuccin/nix home-manager integrations. Flavor/accent are set globally in
+  # theming.nix (Mocha/Mauve); here we opt into the per-application ports.
+  catppuccin = {
+    enable = true;
+    autoEnable = false;
+
+    # Unified pointer cursor across every DE.
+    cursors.enable = true;
+
+    # Qt widgets (KDE dialogs, Bluetooth/network applets, etc.).
+    kvantum.enable = true;
+
+    # Shared terminal (the universal app set).
+    xfce4-terminal.enable = true;
+
+    # Firefox via the home-manager-managed profile below. `force` acknowledges
+    # that the Firefox Color extension settings override the HM default.
+    firefox = {
+      enable = true;
+      profiles.default = {
+        enable = true;
+        force = true;
+      };
+    };
+  };
+
+  # Explicitly enable the pointer cursor (the catppuccin cursors module sets its
+  # name; this silences the HM deprecation warning).
+  home.pointerCursor.enable = true;
+
+  # Route Qt styling through KVantum so Qt apps pick up the catppuccin theme.
+  qt = {
+    enable = true;
+    style.name = "kvantum";
+  };
+
+  # HM-managed Firefox profile for the catppuccin (Firefox Color) theme. No
+  # profile exists yet on this host, so creating one is safe. Keep on ESR to
+  # match the NixOS-level `programs.firefox` (packages.nix).
+  programs.firefox = {
+    enable = true;
+    package = pkgs.firefox-esr;
+    profiles.default = {
+      id = 0;
+      name = "default";
+    };
+  };
 
   programs.git = {
     enable = true;

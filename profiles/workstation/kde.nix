@@ -13,8 +13,6 @@
 let
   defaults = import ../../settings;
   inherit (defaults) user;
-
-  sddmTheme = pkgs.sddm-astronaut;
 in
 
 lib.mkIf (config.my.desktop == "kde") {
@@ -26,7 +24,7 @@ lib.mkIf (config.my.desktop == "kde") {
     defaultSession = "plasma";
     sddm = {
       enable = true;
-      theme = "sddm-astronaut-theme";
+      # Theme comes from the catppuccin module (theming.nix).
       extraPackages = [ pkgs.qt6.qtmultimedia ];
     };
     autoLogin = {
@@ -52,7 +50,19 @@ lib.mkIf (config.my.desktop == "kde") {
 
   # Disable Baloo file indexing. The baloo packages are part of Plasma 6's
   # required set (not removable via excludePackages), but indexing itself is off.
+  # Cursor + unified catppuccin look.
+  environment.sessionVariables = {
+    XCURSOR_THEME = "catppuccin-mocha-mauve-cursors";
+    XCURSOR_SIZE = "24";
+  };
+
   home-manager.users.${user.name} = _: {
+    # Re-assert the color scheme on login so a fresh/new profile picks it up
+    # even if ~/.config/kdeglobals overrides the /etc/xdg default above.
+    home.activation.kdeThemeCatppuccin =
+      home-manager.lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-colorscheme "Catppuccin-Mocha" || true
+      '';
     xdg.configFile."baloofilerc" = {
       force = true;
       text = lib.generators.toINI { } {
@@ -75,6 +85,11 @@ lib.mkIf (config.my.desktop == "kde") {
       Plugins.blurEnabled = false;
     };
     "xdg/kdeglobals".text = lib.generators.toINI { } {
+      General = {
+        ColorScheme = "Catppuccin-Mocha";
+        Name = "Catppuccin-Mocha";
+      };
+      Icons.Theme = "Papirus-Dark";
       KDE.AnimationDurationFactor = 0;
     };
     "xdg/ksplashrc".text = lib.generators.toINI { } {
@@ -106,7 +121,4 @@ lib.mkIf (config.my.desktop == "kde") {
     plasma-browser-integration
   ];
 
-  environment.systemPackages = with pkgs; [
-    sddmTheme
-  ];
 }

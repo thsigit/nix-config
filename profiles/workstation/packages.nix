@@ -52,13 +52,12 @@ in
     # selection in each DE's settings.
     # ------------------------------------------------------------------
 
-    # Themes / icons / cursors (selectable, not applied).
-    bibata-cursors
+    # Themes / icons / cursors. The active catppuccin set (GTK/KDE/icons/
+    # cursors) is installed by theming.nix with the exact Mocha/Mauve variant;
+    # only the dark shell fallback themes stay here (e.g. Mint-Y-Dark for the
+    # Cinnamon shell chrome).
     mint-themes
     mint-y-icons
-    catppuccin-cursors.frappeBlue
-    catppuccin-gtk
-    vimix-icon-theme
 
     # Clipboard utilities (Wayland + X11).
     wl-clipboard
