@@ -43,6 +43,10 @@ lib.mkIf (config.my.desktop == "xfce") {
   environment.systemPackages = with pkgs; [
     xfce4-whiskermenu-plugin
     xfce4-panel-profiles
+    # XFCE has no native Bluetooth settings UI (unlike KDE's Bluetooth KCM or
+    # Cinnamon's applet); blueman provides the manager GUI + tray applet on top
+    # of the bluez stack enabled in system/bluetooth.nix.
+    blueman
     xfwm4Theme
   ];
 
@@ -184,6 +188,11 @@ lib.mkIf (config.my.desktop == "xfce") {
   # System-wide xfconf channel defaults. xfconfd reads these from
   # XDG_CONFIG_DIRS and merges user overrides from ~/.config/xfce4.
   environment.etc = {
+    # NixOS does not merge a package's $out/etc/xdg/autostart into the system
+    # dir, so seed the blueman applet (tray icon in the panel systray) from
+    # the package's own XDG autostart entry.
+    "xdg/autostart/blueman.desktop".source =
+      "${pkgs.blueman}/etc/xdg/autostart/blueman.desktop";
     "xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml".source =
       ../../assets/xfce4-defaults/xfce4-panel.xml;
     "xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml".source =
