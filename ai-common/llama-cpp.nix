@@ -17,7 +17,7 @@ let
     "qwen2.5-coder" = {
       model = "${defaults.ai.models}/qwen2.5-coder/qwen2.5-coder.gguf";
       alias = "qwen2.5-coder";
-      ctx-size = "4096";
+      ctx-size = "16384";
       jinja = "on";
     };
     qwen3 = {
