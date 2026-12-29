@@ -59,7 +59,7 @@ in
       models-dir = defaults.ai.models;
       models-preset = pkgs.writeText "llama-models.ini" (lib.generators.toINI { } modelsPreset);
       # Global defaults (per-model preset can override where supported).
-      c = 4096;
+      c = 16384;
       threads = 4;
       jinja = true;
     };
