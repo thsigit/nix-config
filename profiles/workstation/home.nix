@@ -1,6 +1,6 @@
 # profiles/workstation/home.nix
 # Home-manager user config for sigit.
-{ config, lib, pkgs, catppuccin, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   defaults = import ../../settings;
@@ -12,11 +12,6 @@ let
   dotfiles = "/srv/repo/dotfiles";
 in
 {
-  imports = [
-    # catppuccin/nix home-manager module (provides programs.catppuccin).
-    catppuccin.homeModules.catppuccin
-  ];
-
   home = {
     username = user.name;
     homeDirectory = homeDir;
@@ -29,39 +24,41 @@ in
 
   programs.home-manager.enable = true;
 
-  # catppuccin/nix home-manager integrations. Flavor/accent are set globally in
-  # theming.nix (Mocha/Mauve); here we opt into the per-application ports.
-  catppuccin = {
+  # Catppuccin Mocha/Mauve home-manager theming, wired by hand after dropping
+  # the catppuccin/nix flake (flavor/accent mirror profiles/workstation/theming.nix).
+
+  # Unified pointer cursor across every DE (formerly catppuccin.cursors.enable).
+  home.pointerCursor = {
     enable = true;
-    autoEnable = false;
-
-    # Unified pointer cursor across every DE.
-    cursors.enable = true;
-
-    # Qt widgets (KDE dialogs, Bluetooth/network applets, etc.).
-    kvantum.enable = true;
-
-    # Note: catppuccin.xfce4-terminal is intentionally NOT enabled. Its module
-    # installs an xfconf activation hook (xfconf-query over a session dbus) that
-    # fails at boot on Cinnamon/KDE and breaks home-manager-sigit.service. The
-    # Mocha terminal colors are instead written declaratively via xdg.configFile
-    # ("xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml") below.
-
-    # Note: catppuccin Firefox is intentionally NOT enabled. The user already
-    # has a real Firefox profile (~/.config/mozilla/firefox/fd6ODl6f.Profile 1)
-    # and the HM-managed profile would clobber profiles.ini. Firefox's content
-    # theming is left to the user/base theme.
+    name = "catppuccin-mocha-mauve-cursors";
+    package = pkgs.catppuccin-cursors.mochaMauve;
   };
 
-  # Explicitly enable the pointer cursor (the catppuccin cursors module sets its
-  # name; this silences the HM deprecation warning).
-  home.pointerCursor.enable = true;
+  # Qt widgets (KDE dialogs, Bluetooth/network applets, etc.) themed through
+  # KVantum (formerly catppuccin.kvantum.enable): theme files + kvconfig in
+  # ~/.config/Kvantum, same layout the catppuccin/nix module produced.
+  xdg.configFile = {
+    "Kvantum/catppuccin-mocha-mauve".source =
+      "${pkgs.catppuccin-kvantum.override { variant = "mocha"; accent = "mauve"; }}/share/Kvantum/catppuccin-mocha-mauve";
+    "Kvantum/kvantum.kvconfig".text = ''
+      [General]
+      theme=catppuccin-mocha-mauve
+    '';
+  };
 
   # Route Qt styling through KVantum so Qt apps pick up the catppuccin theme.
   qt = {
     enable = true;
     style.name = "kvantum";
   };
+
+  # Ports intentionally left unthemed:
+  #  * xfce4-terminal — Mocha colors are written declaratively via home.file
+  #    ("xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml") below, avoiding
+  #    an xfconf-query activation hook that failed at boot on Cinnamon/KDE.
+  #  * Firefox — the user already has a real Firefox profile
+  #    (~/.config/mozilla/firefox/fd6ODl6f.Profile 1); content theming is left
+  #    to the user/base theme.
 
   programs.git = {
     enable = true;

@@ -16,10 +16,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    catppuccin = {
-      url = "github:catppuccin/nix";
-    };
-
     litellm-cli = {
       url = "path:/srv/repo/litellm-cli";
       flake = false;
@@ -35,14 +31,14 @@
     };
   };
 
-  outputs = { self, nixpkgs, sops-nix, home-manager, catppuccin, opencode, ... }:
+  outputs = { self, nixpkgs, sops-nix, home-manager, opencode, ... }:
 
     let
       system = "x86_64-linux";
 
       commonSpecialArgs = {
         litellmCli = self.inputs.litellm-cli;
-        inherit home-manager catppuccin opencode;
+        inherit home-manager opencode;
         googleDriveVideoHelper = self.inputs.google-drive-video-helper;
       };
 
@@ -66,7 +62,6 @@
             }
 
             sops-nix.nixosModules.sops
-            catppuccin.nixosModules.catppuccin
             (./machines + "/${machine}")
             (./profiles + "/${profile}")
           ];
